@@ -1,0 +1,13 @@
+.win{text-align:center;padding:24px 8px 8px}.win .badge{width:88px;height:88px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--g700),var(--g500));box-shadow:0 0 0 10px var(--g100),0 14px 30px rgba(20,99,61,.3);animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.win .badge svg{stroke-dasharray:30;stroke-dashoffset:30;animation:dr .5s .3s forwards}@keyframes pop{from{transform:scale(.4);opacity:0}}@keyframes dr{to{stroke-dashoffset:0}}.win h2{font-size:26px;margin-bottom:4px}
+.id{display:flex;justify-content:space-between;align-items:center}.id small{display:block;color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.id b{font-size:22px;letter-spacing:-.02em}
+.sum{display:flex;gap:16px;align-items:center}.sum .art{width:72px;height:72px;border-radius:16px;flex:none}.sum .art svg{width:88%;height:88%}
+.lines{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}.lines .row{margin-bottom:6px;font-size:14px;color:var(--mut)}.lines .tot{margin:12px 0 0;font-size:18px;color:var(--ink);font-weight:800}
+.dcode{color:#fff;background:radial-gradient(circle at 90% 0,rgba(34,160,95,.5),transparent 55%),linear-gradient(135deg,var(--g950),var(--g800));box-shadow:var(--sh2)}
+.dcode .row strong{font-size:15px}.dcode .row svg{color:var(--gold)}.digits{display:flex;gap:10px;justify-content:center;margin:20px 0}.digits span{width:56px;height:68px;display:grid;place-items:center;font:800 32px var(--font);color:var(--g950);background:linear-gradient(#fff,#eaf6ef);border-radius:16px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.dcode p{text-align:center;font-size:14px;color:rgba(255,255,255,.82)}
+.tl{list-style:none;padding:0;margin-top:12px}.tl li{position:relative;padding:0 0 24px 40px;color:var(--mut);font-weight:600}.tl li:last-child{padding-bottom:0}
+.tl li:before{content:"";position:absolute;left:11px;top:26px;bottom:-2px;width:2px;background:var(--line)}.tl li:last-child:before{display:none}.tl li.done:before{background:var(--g600)}
+.tl li i{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--line);color:#fff}
+.tl li.done{color:var(--ink)}.tl li.done i{background:var(--g700);border-color:var(--g700)}.tl li.cur i{box-shadow:0 0 0 5px var(--g100)}.tl li span{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.stack{display:grid;gap:10px;margin-top:8px}
