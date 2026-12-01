@@ -24,7 +24,7 @@ function resolveBaseUrl() {
   const meta = document.querySelector('meta[name="es-api-base"]');
   if (meta?.content) return meta.content.replace(/\/+$/, '');
   if (location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname)) {
-    return location.port === '5500' ? '/api/v1' : 'http://localhost:5500/api/v1';
+    return 'http://localhost:5500/api/v1';
   }
   return 'https://easyshop-backend.onrender.com/api/v1';
 }
@@ -155,12 +155,13 @@ const mapOrder = raw => {
 };
 
 async function http(method, path, body, headers = {}) {
-  const r = await fetch(BASE + path, {
+  const fullUrl = BASE + path;
+  const r = await fetch(fullUrl, {
     method,
     headers: { 'Content-Type': 'application/json', ...headers },
     body: body && JSON.stringify(body)
   });
-  const j = await r.json().catch(() => ({ success: false, error: { message: `HTTP ${r.status}` } }));
+  const j = await r.json().catch(() => ({ success: false, error: { message: `HTTP ${r.status} from ${fullUrl}` } }));
   if (!j.success) {
     throw Object.assign(new Error(j.error?.message || 'Request failed'), { code: j.error?.code, status: r.status });
   }
@@ -345,7 +346,6 @@ const header = (title, back) => back
         : ''
     }</header>`;
 
-/** Guarded public render: aborts (and logs) if private pricing data is present. */
 const render = (root, data, view) => {
   try {
     assertPublic(data);
